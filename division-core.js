@@ -140,6 +140,25 @@
     return Number(answer) === problem.quotient;
   }
 
+  function getHighlightBounds(options) {
+    var selectedCount = Math.max(0, Number(options.selectedCount) || 0);
+    var columnCount = Math.max(1, Number(options.columnCount) || 1);
+    var itemSize = Math.max(1, Number(options.itemSize) || 1);
+    var maxWidth = Math.max(itemSize, Number(options.maxWidth) || itemSize);
+    var padding = Math.max(0, Number(options.padding) || 0);
+    var columns = Math.max(1, Math.min(selectedCount, columnCount));
+    var rows = selectedCount > 0 ? Math.ceil(selectedCount / columnCount) : 0;
+    var width = Math.min(maxWidth, columns * itemSize) + padding * 2;
+    var height = rows * itemSize + padding * 2;
+
+    return {
+      columns: columns,
+      rows: rows,
+      width: width,
+      height: height
+    };
+  }
+
   return {
     createVisualProblem: createVisualProblem,
     createSpecialProblem: createSpecialProblem,
@@ -149,6 +168,7 @@
     moveVisualBatch: moveVisualBatch,
     getExpression: getExpression,
     getRemainderStatus: getRemainderStatus,
-    checkPracticeAnswer: checkPracticeAnswer
+    checkPracticeAnswer: checkPracticeAnswer,
+    getHighlightBounds: getHighlightBounds
   };
 });

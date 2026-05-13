@@ -89,3 +89,31 @@ test('practice answer accepts only the quotient', () => {
   assert.strictEqual(core.checkPracticeAnswer({ quotient: 7 }, '6'), false);
   assert.strictEqual(core.checkPracticeAnswer({ quotient: 7 }, ''), false);
 });
+
+test('highlight bounds wrap only the selected batch items', () => {
+  assert.deepStrictEqual(core.getHighlightBounds({
+    selectedCount: 3,
+    columnCount: 9,
+    itemSize: 42,
+    maxWidth: 420,
+    padding: 8
+  }), {
+    columns: 3,
+    rows: 1,
+    width: 142,
+    height: 58
+  });
+
+  assert.deepStrictEqual(core.getHighlightBounds({
+    selectedCount: 5,
+    columnCount: 3,
+    itemSize: 30,
+    maxWidth: 120,
+    padding: 8
+  }), {
+    columns: 3,
+    rows: 2,
+    width: 106,
+    height: 76
+  });
+});

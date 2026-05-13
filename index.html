@@ -492,7 +492,7 @@
         ctx.fillText('朋友 3', 745, 92);
         ctx.font = '34px sans-serif';
         for (var i = 0; i < 12; i += 1) {
-          ctx.fillText(items[i % items.length], 78 + (i % 4) * 44, 135 + Math.floor(i / 4) * 44);
+          ctx.fillText('🍪', 78 + (i % 4) * 44, 135 + Math.floor(i / 4) * 44);
         }
         ctx.font = '30px sans-serif';
         for (var g = 0; g < 3; g += 1) {
@@ -791,7 +791,7 @@
         var p = state.visualProblem;
         var summary = Core.summarizeVisual(p, state.distributed);
         ctx.clearRect(0, 0, w, h);
-        drawRounded(ctx, 16, 18, w - 32, h * 0.34, 18, state.selectedBatch ? '#fff1f1' : '#f8fafc', state.selectedBatch ? '#e5484d' : '#cbd5e1', 3);
+        drawRounded(ctx, 16, 18, w - 32, h * 0.34, 18, '#f8fafc', '#cbd5e1', 3);
         drawLabel(ctx, '總數區：剩下 ' + summary.remaining + ' 個', 32, 42, '#475569');
 
         sourceHitBox = { x: 24, y: 24, w: w - 48, h: h * 0.34 - 12 };
@@ -861,8 +861,15 @@
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'center';
         if (selected && highlightCount > 0) {
-          var rows = Math.ceil(Math.min(highlightCount, count) / cols);
-          drawRounded(ctx, x - 8, y - 8, Math.min(w, cols * size) + 16, rows * size + 16, 16, '#ffe1e2', '#e5484d', 3);
+          var selectedCount = Math.min(highlightCount, count);
+          var bounds = Core.getHighlightBounds({
+            selectedCount: selectedCount,
+            columnCount: cols,
+            itemSize: size,
+            maxWidth: w,
+            padding: 8
+          });
+          drawRounded(ctx, x - 8, y - 8, bounds.width, bounds.height, 16, '#ffe1e2', '#e5484d', 3);
         }
         for (var i = 0; i < count; i += 1) {
           var px = x + (i % cols) * size + size / 2;
